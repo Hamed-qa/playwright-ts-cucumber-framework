@@ -1,0 +1,9 @@
+node_modules/
+src/screenshots/
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+dist/
+.env
+package-lock.json

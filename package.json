@@ -1,0 +1,36 @@
+{
+  "name": "playwright-cucumber-typescript",
+  "version": "1.0.0",
+  "description": "Playwright with Cucumber BDD framework in TypeScript",
+  "scripts": {
+    "pretest": "rimraf allure-results && ts-node scripts/preserve-history.ts && ts-node scripts/generate-env.ts && ts-node scripts/generate-executor.ts",
+    "test": "cucumber-js",
+    "test:chromium": "BROWSER=chromium cucumber-js",
+    "test:firefox": "BROWSER=firefox cucumber-js",
+    "test:webkit": "BROWSER=webkit cucumber-js",
+    "test:all": "npm run test:chromium && npm run test:firefox && npm run test:webkit",
+    "test:smoke": "rimraf allure-results && ts-node scripts/preserve-history.ts && ts-node scripts/generate-env.ts && ts-node scripts/generate-executor.ts && cucumber-js --tags @smoke",
+    "test:regression": "rimraf allure-results && ts-node scripts/preserve-history.ts && ts-node scripts/generate-env.ts && ts-node scripts/generate-executor.ts && cucumber-js --tags @regression",
+    "report": "allure generate allure-results --clean && allure open",
+    "report:send": "allure generate allure-results --clean && ts-node scripts/send-report.ts"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "typescript"
+  ],
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.10.0",
+    "@types/nodemailer": "^7.0.11",
+    "allure-commandline": "^2.27.0",
+    "allure-js-commons": "^2.15.0",
+    "dotenv": "^17.3.1",
+    "nodemailer": "^8.0.2",
+    "rimraf": "^6.1.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
